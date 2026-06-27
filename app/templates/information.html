@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block body %}
+
+<div class="container my-5 pt-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+
+            <div class="card shadow-lg border-0 rounded-4">
+                <div class="card-header text-center bg-primary text-white py-3">
+                    <h2>Patient Registration Form</h2>
+                    <p class="mb-0">Fill in your details for consultation</p>
+                </div>
+
+                <div class="card-body p-4">
+
+                    <form method="POST" action="/information/">
+                        {% csrf_token %}
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Full Name</label>
+                            <input type="text" class="form-control" name="name" placeholder="Enter your full name" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Phone Number</label>
+                            <input type="tel" class="form-control" name="number" placeholder="Enter phone number" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Email Address</label>
+                            <input type="email" class="form-control" name="email" placeholder="Enter email address">
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Address</label>
+                            <textarea class="form-control" name="address" rows="3" placeholder="Enter your address"></textarea>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Select Disease</label>
+                            <select class="form-select" name="disease" required>
+                                <option value="">Choose Disease</option>
+                                <option value="Fever">Fever</option>
+                                <option value="Cold">Cold</option>
+                                <option value="Headache">Headache</option>
+                                <option value="Diabetes">Diabetes</option>
+                                <option value="Blood Pressure">Blood Pressure</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Additional Information on  Your Disease</label>
+                            <textarea class="form-control" name="message" rows="4" placeholder="Describe your symptoms"></textarea>
+                        </div>
+
+                        <div class="text-center">
+                            <button type="submit" class="btn btn-primary px-5 py-2">
+                                Submit Form
+                            </button>
+                        </div>
+
+                    </form>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+{% endblock %}

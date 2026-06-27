@@ -1,0 +1,41 @@
+{% extends "admin/basa.html"%}
+
+<html>
+    <head>
+    </head>
+    <body>
+        {% block body %}
+        <div class="container-fluid">
+        <h4 class="text-center text-bg-dark border border-dark">Doctor's Details</h4>
+            <form method="post" enctype="multipart/form-data">
+                    {% csrf_token %}
+                <div class="mb-3">
+                    <label for="exampleInputEmail1" class="form-label">Name</label>
+                    <input type="text" class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp" name="name">
+                </div>
+                <div class="mb-3">
+                    <label for="exampleInputEmail1" class="form-label">Phone No</label>
+                    <input type="text" class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp" name="phone">
+                </div>
+                <div class="mb-3">
+                    <label for="exampleInputEmail1" class="form-label">Hospital</label>
+                    <input type="date" class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp" name="timing">
+                </div>
+                <div class="mb-3">
+                    <label for="exampleInputEmail1" class="form-label">Hospital</label>
+                    <input type="text" class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp" name="hospital">
+                </div>
+                <div class="mb-3">
+                    <label for="exampleInputEmail1" class="form-label">Address</label>
+                    <input type="text" class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp" name="address">
+                </div>
+                <div class="mb-3">
+                    <label for="exampleInputPassword1" class="form-label">Image</label>
+                    <input type="file" class="form-control" id="exampleInputPassword1" name="img">
+                </div>
+                <button type="submit" class="btn btn-primary">Submit</button>
+            </form>
+        {% endblock body %}
+
+  </body>
+</html>

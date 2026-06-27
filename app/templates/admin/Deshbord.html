@@ -1,0 +1,102 @@
+{% extends "admin/basa.html"%}
+
+<html>
+<head>
+</head>
+<body>
+{% block body %}
+
+    <h3 class="mt-5 mb-4 text-center border rounded p-3 bg-dark text-white">
+        Ahmedabad Top Five Specialist
+    </h3>
+        
+    <div class="container-fluid">
+        <div class="row g-3">
+            {% for i in data %}
+            <div class="col">
+                <div class="card h-100 shadow-sm">
+                    <img src="{{ i.image.url }}"
+                        class="card-img-top"
+                        alt="{{ i.name }}"
+                        style="height:200px; object-fit:cover;">
+
+                    <div class="card-body text-center">
+                        <h5>{{ i.name }}</h5>
+                        <p>{{ i.hospital }}</p>
+                        <p>{{ i.phone }}</p>
+                        <p>{{ i.address }}</p>
+                        <p>{{ i.timing }}</p>
+
+                        <div class="d-flex justify-content-center gap-2">
+                            <a class="btn btn-danger" href="{% url 'del_Doctor' i.id %}" 
+                            onclick="return confirm('Are you sure?')">Delete</a>
+                            <a  class="btn btn-primary" href="{%  url 'edit_Doctor' i.id %}">Edit</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+<h3 class="mt-5 mb-4 text-center border rounded p-3 bg-dark text-white">
+    All Products
+</h3>
+
+<div class="container-fluid">
+    <div class="row">
+
+
+    {% for p in Problem  %}
+
+    <div class="col-lg-4 col-md-6 col-sm-12 mb-4">
+        <div class="card shadow-lg border-0 h-100">
+
+            <img src="{{ p.img.url }}"
+                 class="card-img-top"
+                 alt="{{ p.name }}"
+                 style="height:250px; object-fit:cover;">
+
+            <div class="card-body text-center">
+
+                <h4 class="fw-bold text-primary">
+                   <b>Name : </b>{{ p.name }}
+                </h4>
+
+                <p class="text-muted">
+                    <b>Problem :</b> {{ p.solution|truncatechars:120 }}
+                </p>
+                <p class="text-muted">
+                    <div class="row">
+                        <div class="col mr-4">
+                        <div class="d-flex justify-content-center gap-2">
+                            <a class="btn btn-danger" href="{% url 'del_problem' p.id %}" 
+                                    onclick="return confirm('Are you sure?')">Delete</a>
+                            <a  class="btn btn-primary" href="{% url 'edit_problem' p.id %}">Edit</a>
+                        </div>  
+                        </div>
+                    </div>
+                </p>
+                <hr>
+            </div>
+        </div>
+    </div>
+ 
+    {% empty %}
+
+    <div class="col-12">
+        <div class="alert alert-warning text-center">
+            No Products Found
+        </div>
+    </div>
+
+    {% endfor %}
+
+</div>
+
+</div>
+
+
+{% endblock body %}
+  </body>
+</html>

@@ -1,0 +1,16 @@
+
+{% block body %}
+<form method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+
+    <input type="text" name="name" value="{{ doctor.name }}">
+    <input type="text" name="phone" value="{{ doctor.phone }}">
+    <input type="text" name="timing" value="{{ doctor.timing }}">
+    <input type="text" name="hospital" value="{{ doctor.hospital }}">
+    <input type="text" name="address" value="{{ doctor.address }}">
+
+    <input type="file" name="img">
+
+    <button type="submit">Update</button>
+</form>
+{% endblock body%}

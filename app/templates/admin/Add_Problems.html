@@ -1,0 +1,42 @@
+{% extends "admin/basa.html"%}
+{% load static %}
+<html>
+    <head>
+        <link src="stylesheet" href="admin.css">
+    </head>
+    <body>
+        {% block body %}
+        <div class="container-img-fluid my-3">
+            <div class="container">
+                <h3 class="text-center border border-dark">Add Problems</h3>
+                <form method="post" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    <div class="mb-3 mt-5">
+                        <label for="exampleInputPassword1" class="form-label">Name</label>
+                        <input type="text" class="form-control" id="exampleInputPassword1" name="name">
+                    </div>
+                    <div class="mb-3">
+                        <label for="exampleInputPassword1" class="form-label">Image</label>
+                        <input type="file" class="form-control" id="exampleInputPassword1" name="img">
+                    </div>
+                    <label>Body Part</label>
+                    <select name="body_part" class="form-control">
+                        <option value="head">Head</option>
+                        <option value="chest">Chest</option>
+                        <option value="legs">Legs</option>
+                    </select>
+                    <div class="mb-3">
+                        <label for="exampleInputPassword1" class="form-label">Semtems</label>
+                        <textarea  type="text" class="form-control" id="exampleInputPassword1" name="solution"></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label for="exampleInputPassword1" class="form-label">Additional Information</label>
+                        <input type="text" class="form-control" id="exampleInputPassword1" name="Information">
+                    </div>
+                    <button type="submit" class="btn btn-primary">Submit</button>
+                </form>
+            </div>
+        </div>
+        {% endblock body %}
+</body>
+</html>
